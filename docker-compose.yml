@@ -1,0 +1,99 @@
+# =============================================================================
+# StarShield AI — Docker Compose Orchestration
+# =============================================================================
+# Spins up the full backend stack: FastAPI ML service + PostgreSQL.
+# Frontend is excluded — it runs via `npm run dev` during development.
+#
+# Usage:
+#   docker-compose up --build        # Full rebuild
+#   docker-compose up -d             # Detached mode
+#   docker-compose down -v           # Teardown + delete volumes
+#
+# The backend service waits for PostgreSQL to become healthy before starting.
+# ML models (Sentence-BERT) are baked into the Docker image at build time
+# to eliminate cold-start downloads in production.
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16 — Persistent state for detection runs, threat alerts, and
+  # historical risk scores. Alpine variant for minimal image size.
+  # ---------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    container_name: starshield-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-starshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-starshield_dev_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-starshield}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-starshield} -d ${POSTGRES_DB:-starshield}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    # Tune shared_buffers for a dev workload — override in production.
+    command: >
+      postgres
+        -c shared_buffers=128MB
+        -c max_connections=50
+        -c log_statement=none
+
+  # ---------------------------------------------------------------------------
+  # FastAPI Backend — ML detection service with SBERT, FAISS, Isolation Forest.
+  #
+  # Build context is the project root (.) so both `backend/` and
+  # `detection_engine/` are accessible during the Docker build.
+  #
+  # CPU-bound ML inference is offloaded to a ProcessPoolExecutor to keep
+  # the async event loop non-blocking. See backend/services/detection_service.py.
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: starshield-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      # Database — uses the Docker service name `db` as hostname.
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-starshield}:${POSTGRES_PASSWORD:-starshield_dev_secret}@db:5432/${POSTGRES_DB:-starshield}
+
+      # CORS — allow the Next.js frontend origin.
+      - CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
+
+      # ML tuning (sensible defaults — override in .env for production).
+      - SBERT_MODEL_NAME=all-MiniLM-L6-v2
+      - SIMILARITY_THRESHOLD=0.85
+      - TIME_WINDOW_MINUTES=30
+      - ISOLATION_FOREST_CONTAMINATION=0.08
+      - MAX_ML_WORKERS=2
+
+      # Logging
+      - LOG_LEVEL=INFO
+      - DEBUG=false
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Mount dataset files as read-only so the container can access
+      # CSV data without baking it into the image.
+      - ./dataset_generator:/app/dataset_generator:ro
+    # The backend healthcheck hits the /health endpoint.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s   # SBERT model load can take 30-60s on first boot
+
+# Persistent volume for PostgreSQL data — survives container restarts.
+volumes:
+  pgdata:
+    driver: local

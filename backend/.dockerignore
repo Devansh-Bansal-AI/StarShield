@@ -1,0 +1,52 @@
+# =============================================================================
+# Backend .dockerignore
+# =============================================================================
+# Prevents unnecessary files from being sent to the Docker build context.
+# This is critical because the build context is the project root (.), which
+# includes the frontend's node_modules (~300 MB) and the .venv.
+# =============================================================================
+
+# Virtual environments (massive)
+.venv/
+venv/
+amd/
+.amd/
+
+# Frontend (not needed in backend image)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Screenshots (documentation only)
+screenshot/
+
+# Git metadata
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Docker files (prevent recursive copy)
+docker-compose.yml
+docker-compose.override.yml
+backend/Dockerfile
+backend/.dockerignore
+
+# Environment (secrets should never enter the image layer)
+.env
+.env.example
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Docs
+README.md
+*.md

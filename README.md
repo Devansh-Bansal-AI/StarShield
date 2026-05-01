@@ -431,33 +431,34 @@ git clone https://github.com/your-username/StarShield.git
 cd StarShield
 ```
 
-### 2. Backend Setup
+### 2. Backend Setup (Virtual Environment Inside `StarShield/`)
 
 ```bash
-# Navigate to backend
-cd backend
+# Run all commands from project root: StarShield/
 
-# Create virtual environment
-python -m venv venv
+# Create virtual environment in project root
+python -m venv .venv
 
 # Activate virtual environment
-# Windows:
-venv\Scripts\activate
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# Windows (CMD):
+.\.venv\Scripts\activate.bat
 # macOS/Linux:
-source venv/bin/activate
+source .venv/bin/activate
 
-# Install dependencies
-pip install -r requirements.txt
+# Install backend dependencies
+pip install -r backend/requirements.txt
 
-# Start the FastAPI server
-uvicorn main:app --reload --port 8000
+# Start FastAPI server from project root
+uvicorn backend.main:app --reload --port 8000
 ```
 
 ### 3. Generate Synthetic Data (Optional)
 
 ```bash
-cd dataset_generator
-python generate_dataset.py
+# From project root
+python dataset_generator/generate_dataset.py
 ```
 
 This creates `users.csv` and `posts.csv` with injected micro-swarms.
@@ -465,7 +466,7 @@ This creates `users.csv` and `posts.csv` with injected micro-swarms.
 ### 4. Frontend Setup
 
 ```bash
-# Navigate to frontend
+# From project root
 cd frontend
 
 # Install dependencies

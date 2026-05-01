@@ -1,24 +1,47 @@
-# Node.js dependencies
-node_modules/
-.next/
-out/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
 
 # Virtual environments
+.venv/
+venv/
 amd/
 .amd/
 
-# Python cache
-__pycache__/
-*.pyc
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Environment variables
+# Environment & secrets
 .env
+
+# Database (local SQLite fallback)
+*.db
+*.sqlite3
+
+# Docker overrides (local customization)
+docker-compose.override.yml
+
+# ML model cache (downloaded at build time in Docker)
+.cache/
+models/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
 
 # Logs
 *.log
 
-# OS files / editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Node.js (frontend has its own .gitignore)
+node_modules/
+.next/
+out/

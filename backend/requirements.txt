@@ -1,9 +1,38 @@
-fastapi
-uvicorn
-pandas
-numpy
-sentence-transformers
-faiss-cpu
-scikit-learn
-networkx
-python-louvain
+# =============================================================================
+# StarShield AI — Backend Python Dependencies
+# =============================================================================
+# Pinned to major.minor to balance reproducibility with patch-level security
+# fixes. Run `pip install -r requirements.txt` from the project root.
+# =============================================================================
+
+# --- Web Framework -----------------------------------------------------------
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0        # Includes uvloop + httptools
+pydantic>=2.0,<3.0
+pydantic-settings>=2.0,<3.0
+
+# --- Database ----------------------------------------------------------------
+sqlalchemy[asyncio]>=2.0,<3.0       # Async ORM + Core
+asyncpg>=0.30,<1.0                  # PostgreSQL async driver
+alembic>=1.14,<2.0                  # Schema migrations (future use)
+
+# --- Security & Middleware ---------------------------------------------------
+slowapi>=0.1.9,<1.0                 # Rate limiting (token bucket)
+python-dotenv>=1.0,<2.0             # .env file loading
+
+# --- ML: Semantic Engine -----------------------------------------------------
+sentence-transformers>=3.0,<4.0     # Sentence-BERT (all-MiniLM-L6-v2)
+faiss-cpu>=1.9,<2.0                 # Approximate nearest-neighbor search
+torch>=2.0,<3.0                     # PyTorch (CPU-only in production)
+
+# --- ML: Behavioral Engine ---------------------------------------------------
+scikit-learn>=1.5,<2.0              # Isolation Forest anomaly detection
+numpy>=1.26,<3.0                    # Numerical computing
+pandas>=2.2,<3.0                    # DataFrame operations
+
+# --- ML: Graph Engine --------------------------------------------------------
+networkx>=3.2,<4.0                  # Graph construction & centrality metrics
+python-louvain>=0.16,<1.0           # Community detection (Louvain method)
+
+# --- Observability -----------------------------------------------------------
+structlog>=24.0,<26.0               # Structured JSON logging
