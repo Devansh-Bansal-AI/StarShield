@@ -20,6 +20,8 @@ class StarShieldDataGenerator:
         self.posts = []
         
         self.swarm_size = 11  # 1 hub + 10 bots
+        self.regions = ["North America", "Europe", "Asia-Pacific", "Latin America", "Middle East"]
+
     
     def generate_users(self):
         organic_users = self.num_users - (self.num_swarms * self.swarm_size)
@@ -33,6 +35,7 @@ class StarShieldDataGenerator:
                 "account_created_at": self.fake.date_time_between(start_date='-2y', end_date='-1m'),
                 "follower_count": follower_count,
                 "device_id": str(uuid.uuid4()),
+                "region": random.choice(self.regions),
                 "cluster_label": 0
             })
 
@@ -57,6 +60,7 @@ class StarShieldDataGenerator:
                     "account_age_days":account_age_days,
                     "follower_count": follower_count,
                     "device_id": base_device if is_hub else self.slight_device_variation(base_device),
+                    "region": random.choice(self.regions),
                     "cluster_label": swarm_id,
                     "role": "hub" if is_hub else "bot"
                 })
