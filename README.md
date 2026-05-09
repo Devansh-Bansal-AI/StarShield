@@ -28,7 +28,7 @@
 
 <!-- 
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  📌 ADD YOUR SCREENSHOTS BELOW                                  ║
+  ║      ADD YOUR SCREENSHOTS BELOW                                  ║
   ║                                                                  ║
   ║  Place your screenshot images in a /screenshots folder           ║
   ║  or use direct image URLs and uncomment the sections below.      ║
@@ -110,36 +110,36 @@ StarShield targets the **micro-swarm pattern** — a single "hub" account orches
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  🖥️  FRONTEND  (Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript)  │
-│  ┌──────────────┐  ┌──────────────────┐  ┌────────────────────────┐    │
-│  │  🏠 Landing   │  │  🧍 User Dash    │  │  🏢 Enterprise Console │    │
-│  │   page.tsx    │  │  /user           │  │  /enterprise           │    │
-│  └──────────────┘  └──────────────────┘  └────────────────────────┘    │
-│           │                 │                        │                   │
-│           └─────────────────┴────────────────────────┘                   │
-│                              ↓                                           │
-│               📡 /api/run-detection (Next.js API Route)                 │
+│      FRONTEND  (Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript)    │
+│  ┌──────────────┐  ┌──────────────────┐  ┌────────────────────────┐     │
+│  │    Landing   │  │    User Dash     │  │    Enterprise Console  │     │
+│  │   page.tsx   │  │  /user           │  │  /enterprise           │     │
+│  └──────────────┘  └──────────────────┘  └────────────────────────┘     │
+│           │                 │                        │                  │
+│           └─────────────────┴────────────────────────┘                  │
+│                              ↓                                          │
+│                   /api/run-detection (Next.js API Route)                │
 ├─────────────────────────────────────────────────────────────────────────┤
-│  ⚙️  BACKEND  (FastAPI · Python)                                        │
+│      BACKEND  (FastAPI · Python)                                        │
 │  POST /run-detection → detection_service.py (Orchestrator)              │
 ├─────────────────────────────────────────────────────────────────────────┤
-│  🧪  DETECTION ENGINE  (Multi-Engine Fusion Pipeline)                   │
+│      DETECTION ENGINE  (Multi-Engine Fusion Pipeline)                   │
 │                                                                         │
-│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐      │
-│  │  📝 Semantic      │  │  📈 Behavioral   │  │  🕸️ Graph        │      │
-│  │  Engine           │  │  Engine           │  │  Engine           │      │
-│  │                   │  │                   │  │                   │      │
-│  │  Sentence-BERT    │  │  Isolation Forest │  │  NetworkX +       │      │
-│  │  + FAISS Index    │  │  Anomaly Detect.  │  │  Louvain Comm.    │      │
-│  └────────┬─────────┘  └────────┬─────────┘  └────────┬─────────┘      │
-│           └──────────────────────┼──────────────────────┘                │
-│                          ┌───────▼────────┐                              │
-│                          │  🔀 Fusion      │     ┌───────────────────┐   │
-│                          │  Engine         │────▶│  🛡️ Event Safety  │   │
-│                          │  (60% G + 40% B)│     │  (FP Reducer)     │   │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐       │
+│  │   Semantic       │  │   Behavioral     │  │    Graph         │       │
+│  │  Engine          │  │   Engine         │  │  Engine          │       │
+│  │                  │  │                  │  │                  │       │
+│  │  Sentence-BERT   │  │  Isolation Forest│  │  NetworkX +      │       │
+│  │  + FAISS Index   │  │  Anomaly Detect. │  │  Louvain Comm.   │       │
+│  └────────┬─────────┘  └────────┬─────────┘  └────────┬─────────┘       │
+│           └─────────────────────┼─────────────────────┘                 │
+│                          ┌───────▼────────┐                             │
+│                          │   Fusion       │     ┌───────────────────┐   │
+│                          │  Engine        │────>│   Event Safety    │   │
+│                          │ (60% G + 40% B)│     │  (FP Reducer)     │   │
 │                          └────────────────┘     └───────────────────┘   │
 ├─────────────────────────────────────────────────────────────────────────┤
-│  🗃️  DATASET GENERATOR  (Faker · NumPy · Pandas)                       │
+│    DATASET GENERATOR  (Faker · NumPy · Pandas)                          │
 │  Synthetic users + posts with injected micro-swarms & FP clusters       │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
